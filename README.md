@@ -32,7 +32,7 @@ Citizens in Nepal frequently face difficulties understanding documentation requi
 
 **Solution Overview:**
 
-SajiloSewa Platform is a voice-enabled e-governance assistant providing instant guidance on passport services in Nepali and English. Citizens receive clear instructions on applications, renewals, documentation, fees, and rejection reasons through voice or text with audio responses for accessibility. The platform offers dual-tier service: public users get 24/7 guidance while administrators manage content via document uploads, voice transcriptions, and a feedback system with ratings and analytics. This continuous improvement loop reduces application errors, office visits, and processing delays, ensuring consistent service delivery independent of government systems.
+SajiloSewa Platform is a voice-enabled e-governance assistant providing instant guidance on passport services in Nepali and English. Citizens receive clear instructions on applications, renewals, documentation, fees, and rejection reasons through voice or text with audio responses for accessibility. The platform offers dual-tier service: public users get 24/7 guidance while administrators can upload documents and use a feedback system with ratings. Answers currently come from a general language model prompt: uploaded documents are stored but not yet used to answer.
 
 ---
 
@@ -40,14 +40,14 @@ SajiloSewa Platform is a voice-enabled e-governance assistant providing instant 
 
 **Frontend:** React, JavaScript, Tailwind CSS, Lucide React, Vite
 
-**Backend:** Django, Python 3.12+, Django REST Framework
+**Backend:** Django, Python 3.12+
 
 **Database:** SQLite (for current development)
 
 **AI & NLP:**
 - OpenAI API (GPT-4o-mini for chat completions)
 - OpenAI Whisper API (voice transcription)
-- Vector Store (OpenAI File Storage)
+- OpenAI file storage for uploads (a vector store script exists but answers do not use it yet)
 
 **Text-to-Speech:** gTTS (Google Text-to-Speech)
 
@@ -160,7 +160,7 @@ VITE_API_URL=http://127.0.0.1:8000
 - 🌐 Bilingual support (English/Nepali)
 - 💬 Real-time chat interface
 - 🔐 Admin panel for content management
-- 📤 Document upload capability for admin for regular updates
+- 📤 Admin document upload (stored; not yet used in answers)
 - 💡 Feedback system
 
 ---
@@ -185,7 +185,7 @@ protobytes-2.0-team-VoiceNepal/
 ---
 
 ## Presentation Link
-https://www.canva.com/design/DAHBNrvAHcA/X7EhFaghPbm01o8xMv9Ntw/edit?utm_content=DAHBNrvAHcA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+Presentation: available from the team on request.
 
 **Made with ❤️ by Team VoiceNepal**
 
