@@ -2,3 +2,8 @@ backend/voicechat/.env
 *.sqlite3
 *.log
 logs/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+dist/
