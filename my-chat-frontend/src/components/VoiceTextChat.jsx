@@ -5,6 +5,8 @@ import {
   X, Check, AlertCircle, Info, Bot, UserCircle, Square, Lock, Key
 } from "lucide-react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 // Custom Logo Component
 const SajiloSewaLogo = ({ size = 32 }) => (
   <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +60,9 @@ const VoiceTextChat = () => {
 
   // Scroll to bottom
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
   }, [messages]);
 
   // Auto resize textarea
@@ -139,7 +143,7 @@ const VoiceTextChat = () => {
 
   const checkAdminStatus = async (key) => {
     try {
-      const response = await fetch("http://localhost:8000/api/check-role/", {
+      const response = await fetch(`${API_URL}/api/check-role/`, {
         method: "GET",
         headers: {
           "X-Admin-Key": key,
@@ -153,7 +157,7 @@ const VoiceTextChat = () => {
       const adminStatus = data.is_admin === true;
       setIsAdmin(adminStatus);
       return adminStatus;
-    } catch (error) {
+    } catch {
       return false;
     }
   };
@@ -231,7 +235,7 @@ const VoiceTextChat = () => {
         headers["X-Admin-Key"] = adminKey;
       }
 
-      const response = await fetch("http://localhost:8000/api/chat/", {
+      const response = await fetch(`${API_URL}/api/chat/`, {
         method: "POST",
         headers,
         body: JSON.stringify({ text, language }),
@@ -310,7 +314,7 @@ const VoiceTextChat = () => {
     } else {
       try {
         recognitionRef.current.start();
-      } catch (error) {
+      } catch {
         showNotification("Could not start voice recognition", 'error');
       }
     }
@@ -323,7 +327,7 @@ const VoiceTextChat = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/api/admin/feedback/", {
+      const response = await fetch(`${API_URL}/api/admin/feedback/`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -350,7 +354,7 @@ const VoiceTextChat = () => {
         setFeedbackMode(false);
         setSelectedMessage(null);
       }
-    } catch (error) {
+    } catch {
       showNotification("Failed to submit feedback", 'error');
     }
   };
@@ -365,7 +369,7 @@ const VoiceTextChat = () => {
     formData.append('file', file);
 
     try {
-      const response = await fetch("http://localhost:8000/api/admin/upload-document/", {
+      const response = await fetch(`${API_URL}/api/admin/upload-document/`, {
         method: "POST",
         headers: { "X-Admin-Key": adminKey },
         body: formData
@@ -393,7 +397,7 @@ const VoiceTextChat = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/api/admin/upload-text/", {
+      const response = await fetch(`${API_URL}/api/admin/upload-text/`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -451,6 +455,7 @@ const VoiceTextChat = () => {
                       setLoginKeyInput("");
                     }}
                     className="p-2 rounded-xl hover:bg-white/20 transition-all"
+                    aria-label="Close"
                   >
                     <X size={24} />
                   </button>
@@ -544,7 +549,7 @@ const VoiceTextChat = () => {
 
       {/* Notification Toast */}
       {notification && (
-        <div className="fixed top-4 right-4 z-50 animate-slide-in-right">
+        <div role="status" className="fixed top-4 right-4 z-50 animate-slide-in-right">
           <div className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md ${
             notification.type === 'success' ? 'bg-emerald-500/90 text-white' :
             notification.type === 'error' ? 'bg-red-500/90 text-white' :
@@ -560,13 +565,13 @@ const VoiceTextChat = () => {
 
       {/* HEADER */}
       <header className="bg-white/90 backdrop-blur-xl border-b border-gray-200/50 shadow-sm sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4">
+          <div className="flex flex-wrap justify-between items-center gap-3">
             {/* Logo and Title */}
             <button
               type="button"
               onClick={goHome}
-              className="flex items-center gap-4 text-left group"
+              className="flex items-center gap-3 text-left group"
               title="Go to home"
             >
               <div className="relative">
@@ -576,7 +581,7 @@ const VoiceTextChat = () => {
                 </div>
               </div>
               <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
                   SajiloSewa - Passport Services
                 </h1>
                 <p className="text-xs text-gray-600 font-medium flex items-center gap-2">
@@ -592,6 +597,7 @@ const VoiceTextChat = () => {
               {/* Language Selector */}
               <div className="relative group">
                 <select
+                  aria-label="Language"
                   value={language}
                   onChange={(e) => {
                     setLanguage(e.target.value);
@@ -646,6 +652,7 @@ const VoiceTextChat = () => {
                   onClick={() => setShowAdminLogin(true)}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-gray-600 hover:text-amber-600 hover:bg-amber-50 transition-all border-2 border-transparent hover:border-amber-200 font-medium text-sm"
                   title="Admin Login"
+                  aria-label="Admin Login"
                 >
                   <User size={20} />
                   <span>Admin</span>
@@ -667,7 +674,7 @@ const VoiceTextChat = () => {
 
       {/* ADMIN PANEL - RIGHT SIDEBAR */}
       {isAdmin && showAdminPanel && (
-        <div className="fixed right-0 top-0 h-full w-96 bg-gradient-to-br from-amber-50 to-orange-50 border-l border-amber-200 shadow-2xl z-50 overflow-y-auto animate-slide-in-right">
+        <div className="fixed right-0 top-0 h-full w-full sm:w-96 bg-gradient-to-br from-amber-50 to-orange-50 border-l border-amber-200 shadow-2xl z-50 overflow-y-auto animate-slide-in-right">
           <div className="p-6">
             {/* Admin Panel Header */}
             <div className="flex justify-between items-center mb-6">
@@ -998,6 +1005,7 @@ const VoiceTextChat = () => {
                     ? "bg-gradient-to-br from-red-500 to-red-600 text-white shadow-lg shadow-red-200 scale-110"
                     : "bg-gradient-to-br from-gray-100 to-gray-200 text-gray-700 hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
                 }`}
+                aria-label={isRecording ? "Stop recording" : "Voice input"}
                 title={isRecording ? "Stop recording" : `Voice input (${language === "ne" ? "Nepali" : "English"})`}
               >
                 <Mic size={22} className={isRecording ? "animate-pulse" : ""} />
@@ -1012,6 +1020,7 @@ const VoiceTextChat = () => {
               {/* Text Input */}
               <textarea
                 ref={textareaRef}
+                aria-label="Your question"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={handleKeyDown}
@@ -1028,6 +1037,7 @@ const VoiceTextChat = () => {
                 disabled={!inputText.trim() || isLoading}
                 className="p-4 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white hover:shadow-lg hover:scale-105 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all flex-shrink-0"
                 title="Send message"
+                aria-label="Send message"
               >
                 <Send size={22} />
               </button>
@@ -1061,7 +1071,7 @@ const VoiceTextChat = () => {
 
       <audio ref={audioRef} hidden />
 
-      <style jsx>{`
+      <style>{`
         @keyframes slide-up {
           from {
             opacity: 0;
@@ -1253,6 +1263,7 @@ const FeedbackModal = ({ message, onClose, onSubmit }) => {
           <button
             onClick={onClose}
             className="p-2 rounded-xl hover:bg-gray-100 transition-all"
+            aria-label="Close"
           >
             <X size={24} />
           </button>

@@ -1,4 +1,10 @@
-# Team Information
+# SajiloSewa: passport guidance by voice or text, in Nepali and English
+
+Hackathon project (Protobytes 2.0) by team VoiceNepal.
+
+![Home screen](docs/home.png)
+
+## Team
 
 **Team Name:** VoiceNepal
 
@@ -10,6 +16,10 @@
 - Manu Sharan Kumar - [@manusharansah](https://github.com/manusharansah)
 
 ---
+
+## Status
+
+Hackathon prototype, not production ready. The frontend builds; the backend needs your own OpenAI API key.
 
 # Project Details
 
@@ -30,7 +40,7 @@ SajiloSewa Platform is a voice-enabled e-governance assistant providing instant 
 
 **Frontend:** React, JavaScript, Tailwind CSS, Lucide React, Vite
 
-**Backend:** Django, Python 3.9+, Django REST Framework
+**Backend:** Django, Python 3.12+, Django REST Framework
 
 **Database:** SQLite (for current development)
 
@@ -79,6 +89,7 @@ python -m pip install --upgrade pip
 
 # Install project dependencies
 pip install -r requirements.txt
+pip install django-cors-headers   # used by the settings, not yet listed in requirements.txt
 
 # Navigate to Django backend directory
 cd backend/voicechat
@@ -116,7 +127,8 @@ Create a `.env` file in `backend/voicechat/` directory:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key_here
-SECRET_KEY=your-django-secret-key
+DJANGO_SECRET_KEY=your-django-secret-key
+ADMIN_API_KEY=choose-a-long-random-value
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 CORS_ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
