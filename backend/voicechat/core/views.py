@@ -547,8 +547,11 @@ def chat_history(request):
     GET with optional limit parameter
     """
     try:
+        # History holds every user's messages, so only an admin may read it.
         role = identify_user_role(request)
-        
+        if role != 'admin':
+            return JsonResponse({'error': 'Admin key required'}, status=403)
+
         # Get query parameters
         limit = int(request.GET.get('limit', 50))
         limit = min(limit, 200)  # Cap at 200 for performance

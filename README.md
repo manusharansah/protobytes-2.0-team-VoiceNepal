@@ -94,6 +94,11 @@ pip install django-cors-headers   # used by the settings, not yet listed in requ
 # Navigate to Django backend directory
 cd backend/voicechat
 
+# Create the database (once)
+python manage.py migrate
+
+# /api/chat-history/ needs the X-Admin-Key header to match ADMIN_API_KEY in .env
+
 # Run the Django development server
 python manage.py runserver
 ```

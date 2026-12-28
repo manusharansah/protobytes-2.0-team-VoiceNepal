@@ -44,9 +44,9 @@ class RAGService:
         Returns:
             'admin' or 'user'
         """
-        ADMIN_KEY = os.getenv("ADMIN_API_KEY", "admin_secret_key")
+        ADMIN_KEY = os.getenv("ADMIN_API_KEY")  # no default: unset means no admin access
         
-        if api_key_admin and api_key_admin == ADMIN_KEY:
+        if ADMIN_KEY and api_key_admin == ADMIN_KEY:
             return "admin"
         return "user"
     
